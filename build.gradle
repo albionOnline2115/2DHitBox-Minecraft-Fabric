@@ -1,0 +1,68 @@
+plugins {
+    id 'fabric-loom' version '1.15-SNAPSHOT'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "twodhitbox" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:1.21.4"
+    mappings "net.fabricmc:yarn:1.21.4+build.1:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.18.4"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.110.5+1.21.4"
+
+    // Uwaga: Jeśli masz nowszą wersję Kotlina w folderze z modami (1.13.2),
+    // upewnij się, że nie gryzie się ona z poniższą deklaracją (1.13.0).
+    // Możesz tutaj również zmienić wersję na 1.13.2+kotlin.2.1.20, aby zachować spójność.
+}
+
+
+
+
+tasks.register('listLoomCache') {
+    group = "help"
+    description = "List Fabric Loom cache contents"
+
+    doLast {
+        def loomCacheDir = file("${System.getProperty("user.home")}/.gradle/caches/fabric-loom")
+        if (loomCacheDir.exists()) {
+            println "Fabric Loom cache dla 1.21.4:"
+            def version124Dir = file("${loomCacheDir}/1.21.4")
+            if (version124Dir.exists()) {
+                version124Dir.listFiles().findAll { it.name.endsWith('.jar') }.each { jar ->
+                    println "  ${jar.name}"
+                }
+            }
+        } else {
+            println "Fabric Loom cache nie istnieje: ${loomCacheDir.absolutePath}"
+        }
+    }
+}

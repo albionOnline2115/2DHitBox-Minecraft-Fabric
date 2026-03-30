@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "twodhitbox",
+  "version": "1.0.0",
+  "name": "2D Hitbox",
+  "description": "Legalny, 2D Hitbox bez wallhacka.",
+  "authors": [
+    "TwójNick"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/twodhitbox/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "Pvp.twodhitbox.client.TwoDHitboxClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~1.21.4",
+    "java": ">=21"
+  }
+}
